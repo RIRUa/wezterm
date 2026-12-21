@@ -126,6 +126,20 @@ config.automatically_reload_config = true
 config.window_close_confirmation = "NeverPrompt"
 config.native_macos_fullscreen_mode = false
 
+-- Windows の場合は WSL を使用する
+if wezterm.target_triple:find("windows") then
+	local wsl_domains = wezterm.default_wsl_domains()
+	if #wsl_domains > 0 then
+		-- 最初に見つかった WSL ディストリビューションを既定ドメインにする
+		-- (特定のディストロにしたい場合は wsl_domains[i].name を直接指定: 例 "WSL:Ubuntu")
+		config.wsl_domains = wsl_domains
+		config.default_domain = wsl_domains[1].name
+	else
+		-- WSL ドメインが検出できない場合は wsl.exe を直接起動
+		config.default_prog = { "wsl.exe", "--cd", "~" }
+	end
+end
+
 -- 日本語 IME
 config.use_ime = true
 config.macos_forward_to_ime_modifier_mask = "SHIFT|CTRL"

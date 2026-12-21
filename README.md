@@ -11,6 +11,15 @@
 | `backgrounds/` | 背景画像 |
 | `.mise.toml` | [mise](https://mise.jdx.dev/) で管理するツール (`gh`) |
 
+## Windows での利用
+
+Windows では **WSL を既定のシェル**として起動します（`wezterm.lua` が自動判定）。
+
+- 検出された最初の WSL ディストリビューションを `default_domain` に設定します。
+- 検出できない場合は `wsl.exe --cd ~` を起動します。
+- 設定ファイルは Windows 側の `%USERPROFILE%\.config\wezterm\` に置いてください。
+- `tmux-bg.sh` などのシェルスクリプトは WSL 側（`~/.config/wezterm/`）に置きます。
+
 ## tmux 連携（`~/.tmux.conf`）
 
 tmux の window 番号に応じて WezTerm の背景画像を切り替えます。
