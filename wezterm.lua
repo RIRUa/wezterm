@@ -6,7 +6,14 @@ local config = wezterm.config_builder()
 -- 外観
 ----------------------------------------------------------------
 config.color_scheme = "Tokyo Night"
-config.font = wezterm.font_with_fallback({
+-- 日本語フォールバック: Windows は Yu Gothic / Meiryo、それ以外 (macOS) は Hiragino Sans
+local is_windows = wezterm.target_triple:find("windows") ~= nil
+config.font = wezterm.font_with_fallback(is_windows and {
+	"JetBrains Mono",
+	"Yu Gothic UI",
+	"Meiryo",
+	"Segoe UI Emoji",
+} or {
 	"JetBrains Mono",
 	"Hiragino Sans",
 })
@@ -127,7 +134,7 @@ config.window_close_confirmation = "NeverPrompt"
 config.native_macos_fullscreen_mode = false
 
 -- Windows の場合は WSL を使用する
-if wezterm.target_triple:find("windows") then
+if is_windows then
 	local wsl_domains = wezterm.default_wsl_domains()
 	if #wsl_domains > 0 then
 		-- 最初に見つかった WSL ディストリビューションを既定ドメインにする
